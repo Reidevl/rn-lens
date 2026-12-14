@@ -9,7 +9,7 @@
 | `@rnlens/cli-<os>-<arch>` | Installed for you by `rnlens`         | No: the binary for one platform, never installed directly   |
 
 This page covers the first one. For the SDK, see
-[Queries and Mutations](queries.md) and the SDK README.
+[Queries and Mutations](queries.md) and the [SDK README](../../packages/sdk/README.md).
 
 ## Builds
 

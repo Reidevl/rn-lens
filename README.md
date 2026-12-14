@@ -31,8 +31,9 @@ window.
    npx rnlens
    ```
 
-   Start your app with Metro as usual. Console, Network, Performance and the
-   other CDP panels work right away.
+   Start your app with Metro as usual. It appears under **Targets**; click
+   **Attach** and Console, Network, Performance and the other CDP panels
+   work. See [connect](docs/guides/connect.md).
 
 2. **Optional: add the SDK to your app** for the Queries, Mutations, Storage
    and Plugins panels:

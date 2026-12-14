@@ -8,8 +8,8 @@ panels, in one window. This package runs it on your computer, in your browser:
 npx rnlens
 ```
 
-It opens `http://localhost:7430`. Start your app with Metro as usual and it
-shows up. Flags pass through: `npx rnlens --port 9000 --no-open`.
+It opens `http://localhost:7430`. Start your app with Metro as usual: it appears
+under **Targets**, and **Attach** connects Lens to it. Flags pass through: `npx rnlens --port 9000 --no-open`.
 
 ## Which package do I need?
 
