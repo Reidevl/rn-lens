@@ -5,7 +5,6 @@
 
 ### Documentation
 
-* explain which npm package to install ([8f42197](https://github.com/Reidevl/rn-lens/commit/8f42197f243b6a8f7d7a12b92a52c1a24b4c4451))
 * explain which npm package to install ([b042560](https://github.com/Reidevl/rn-lens/commit/b042560437f82ae27ca6a3bb614aba48759ce448))
 * say the app needs Attach and link the SDK README from the install guide ([4a5e264](https://github.com/Reidevl/rn-lens/commit/4a5e264201424a1f7d4befe443c9d92dae9d81a8))
 
