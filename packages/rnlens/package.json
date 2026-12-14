@@ -1,7 +1,7 @@
 {
   "name": "rnlens",
   "version": "0.0.0",
-  "description": "Lens, React Native DevTools: runs Lens in your browser (npx rnlens)",
+  "description": "Lens, React Native DevTools for your computer: run npx rnlens, no app changes needed. Add @rnlens/sdk to your app for the TanStack Query, Storage and Plugins panels.",
   "license": "MIT",
   "repository": {
     "type": "git",

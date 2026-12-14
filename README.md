@@ -23,6 +23,60 @@ window.
 | MCP: Claude and other AI clients read and manage the app — [guide](docs/guides/mcp.md)                                    | Lens                               | No              |
 | Performance: screenshot, trace (Perfetto), CPU profile, heap snapshot, Fast Refresh — [guide](docs/guides/performance.md) | CDP                                | No              |
 
+## Quick start
+
+1. **Run Lens on your computer.** No install and no app changes:
+
+   ```sh
+   npx rnlens
+   ```
+
+   Start your app with Metro as usual. It appears under **Targets**; click
+   **Attach** and Console, Network, Performance and the other CDP panels
+   work. See [connect](docs/guides/connect.md).
+
+2. **Optional: add the SDK to your app** for the Queries, Mutations, Storage
+   and Plugins panels:
+
+   ```sh
+   npm install @rnlens/sdk
+   ```
+
+   ```tsx
+   useLens({ queryClient }); // once, next to your QueryClientProvider
+   ```
+
+   It is a no-op in production bundles. See the
+   [SDK README](packages/sdk/README.md).
+
+## Which package do I need?
+
+Searching npm for `rnlens` shows several packages. You only ever choose
+between the first two:
+
+| Package                   | Where it goes                         | What it does                                                                                                   | Do you need it?                               |
+| ------------------------- | ------------------------------------- | -------------------------------------------------------------------------------------------------------------- | --------------------------------------------- |
+| `rnlens`                  | Your computer (`npx rnlens`)          | Runs Lens itself, the DevTools UI, in your browser                                                             | Yes                                           |
+| `@rnlens/sdk`             | Your React Native app (`npm install`) | Sends TanStack Query caches, storage and your own panels to Lens                                               | Only for Queries, Mutations, Storage, Plugins |
+| `@rnlens/cli-<os>-<arch>` | Installed for you                     | The native binary for one platform; `rnlens` pulls the one that matches your machine as an optional dependency | No, never install it directly                 |
+
+`npx rnlens` and the SDK are not alternatives: `rnlens` is the tool you look
+at, the SDK is an optional add-on inside your app that gives that tool more to
+show. Without the SDK you still get every panel marked "No" under "Needs app
+code?" above. Homebrew, Scoop and the desktop app replace `npx rnlens`, never
+the SDK.
+
+`rnlens` does not need to be in your `package.json`: `npx rnlens` fetches it
+on demand, and `@rnlens/sdk` does not depend on it. To pin one version for your
+team, add it as a dev dependency; `npx rnlens` then runs the local copy:
+
+```sh
+npm install -D rnlens
+```
+
+`@rnlens/sdk` is different: your app imports it, so it belongs in
+`dependencies`, not `devDependencies`. It turns itself off in production.
+
 ## Install
 
 ```sh

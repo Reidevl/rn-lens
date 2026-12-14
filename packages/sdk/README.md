@@ -1,11 +1,39 @@
 # @rnlens/sdk
 
-React Native SDK for [Lens](../../README.md). It streams your TanStack Query
-cache to the Lens desktop app and runs the devtools actions Lens asks for
-(refetch, invalidate, trigger loading or error, set data, clear caches) on the
-device. Production bundles get a no-op: no socket is ever opened.
+Optional SDK for [Lens](../../README.md), the React Native DevTools. You add
+it to your **app**; it streams your TanStack Query cache, storage and your own
+panels to Lens and runs the devtools actions Lens asks for (refetch,
+invalidate, trigger loading or error, set data, clear caches) on the device.
+Production bundles get a no-op: no socket is ever opened.
+
+## Do I need it?
+
+Lens itself runs on your computer, not in your app:
+
+```sh
+npx rnlens
+```
+
+That alone, with no SDK, already gives you Console, Network, Performance and
+app metadata. Add this SDK only for the panels that need data from inside the
+app:
+
+| Panel                 | Needs the SDK? |
+| --------------------- | -------------- |
+| Console, Network      | No             |
+| Performance, metadata | No             |
+| Queries, Mutations    | Yes            |
+| Storage               | Yes            |
+| Plugins (your panels) | Yes            |
+
+The SDK never replaces `npx rnlens`: Lens has to run for the app to have
+something to connect to. The `@rnlens/cli-<os>-<arch>` packages on npm are the
+binaries behind `rnlens`; you never install them.
 
 ## Install
+
+Inside your React Native app, as a regular dependency (the hook stays in
+your code, and it is a no-op in production):
 
 ```bash
 npm install @rnlens/sdk

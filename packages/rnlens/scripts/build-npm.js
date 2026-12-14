@@ -52,7 +52,7 @@ function main() {
         {
           name,
           version,
-          description: `The rnlens binary for ${a.goos}/${a.goarch}. Install rnlens instead.`,
+          description: `Internal: the rnlens binary for ${a.goos}/${a.goarch}, installed automatically by rnlens. Do not install it; run npx rnlens instead.`,
           license: launcher.license,
           repository: launcher.repository,
           os: [nodeOS[a.goos]],
@@ -66,7 +66,12 @@ function main() {
     );
     fs.writeFileSync(
       path.join(dir, "README.md"),
-      `# ${name}\n\nThe \`rnlens\` binary for ${a.goos}/${a.goarch}, installed by [rnlens](https://www.npmjs.com/package/rnlens). Do not depend on it directly.\n`,
+      `# ${name}\n\n` +
+        `**You do not need to install this package.** It holds the \`rnlens\` binary for ${a.goos}/${a.goarch}; ` +
+        `[rnlens](https://www.npmjs.com/package/rnlens) installs it for you as an optional dependency when your machine matches.\n\n` +
+        `To use Lens, run:\n\n\`\`\`sh\nnpx rnlens\n\`\`\`\n\n` +
+        `To get the Queries, Mutations, Storage and Plugins panels, add [@rnlens/sdk](https://www.npmjs.com/package/@rnlens/sdk) to your React Native app. ` +
+        `See [which package do I need?](https://github.com/Reidevl/rn-lens#which-package-do-i-need)\n`,
     );
     optional[name] = version;
   }

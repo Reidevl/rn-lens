@@ -1,5 +1,18 @@
 # Install
 
+## Which package do I need?
+
+| Package                   | Where it goes                         | Do you need it?                                             |
+| ------------------------- | ------------------------------------- | ----------------------------------------------------------- |
+| `rnlens`                  | Your computer (`npx rnlens`)          | Yes: it is Lens                                             |
+| `@rnlens/sdk`             | Your React Native app (`npm install`) | Only for the Queries, Mutations, Storage and Plugins panels |
+| `@rnlens/cli-<os>-<arch>` | Installed for you by `rnlens`         | No: the binary for one platform, never installed directly   |
+
+This page covers the first one. For the SDK, see
+[Queries and Mutations](queries.md) and the [SDK README](../../packages/sdk/README.md).
+
+## Builds
+
 Lens comes in two builds of the same program:
 
 - **`rnlens`** runs Lens in your browser ([browser mode](browser-mode.md)). It
