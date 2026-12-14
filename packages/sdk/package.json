@@ -1,6 +1,6 @@
 {
   "name": "@rnlens/sdk",
-  "version": "0.1.4",
+  "version": "0.1.5",
   "description": "Optional SDK you add to your React Native app so Lens (npx rnlens) shows TanStack Query caches, storage and your own panels. No-op in production.",
   "license": "MIT",
   "repository": {
