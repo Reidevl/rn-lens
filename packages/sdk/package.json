@@ -1,7 +1,7 @@
 {
   "name": "@rnlens/sdk",
   "version": "0.1.4",
-  "description": "React Native SDK for Lens: streams TanStack Query caches to the Lens desktop app and runs devtools actions on the device.",
+  "description": "Optional SDK you add to your React Native app so Lens (npx rnlens) shows TanStack Query caches, storage and your own panels. No-op in production.",
   "license": "MIT",
   "repository": {
     "type": "git",
